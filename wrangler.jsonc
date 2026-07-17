@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "d1-rest",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "alpscoinchain-db",
+          "database_id": "b470e8ba-4e8f-4a59-ac9e-26b9a5833377"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "84c42b82b54c4cfeaac0a0658153dd5b",
+            "binding": "SECRET",
+            "secret_name": "alpscoinchain"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
